@@ -1,0 +1,459 @@
+/* ===== Paleta de colores de SAVÉA ===== */
+:root {
+  --rosa-pastel: #F8DCE8;
+  --rosa-empolvado: #E8B7C8;
+  --rosa-profundo: #C76F91;
+  --dorado: #D6B56D;
+  --blanco: #FFFFFF;
+  --beige: #FFF9F5;
+  --texto: #51434A;
+  --sombra: 0 4px 14px rgba(199, 111, 145, 0.12);
+  --radio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'Nunito Sans', Arial, sans-serif;
+  background: var(--beige);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* ===== Encabezado ===== */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blanco);
+  border-bottom: 2px solid var(--dorado);
+  box-shadow: var(--sombra);
+}
+
+.encabezado__contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 1.7rem;
+  letter-spacing: 4px;
+  color: var(--rosa-profundo);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--dorado);
+}
+
+.menu {
+  display: flex;
+  gap: 22px;
+}
+
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+  color: var(--rosa-profundo);
+  border-bottom-color: var(--dorado);
+}
+
+.selector-usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selector-usuario label {
+  font-size: 0.85rem;
+  color: var(--rosa-profundo);
+  font-weight: 700;
+}
+
+/* ===== Panel principal ===== */
+.panel {
+  text-align: center;
+  padding: 40px 0 20px;
+}
+
+.panel__detalle {
+  color: var(--dorado);
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.panel h1 {
+  font-size: 2.2rem;
+  color: var(--rosa-profundo);
+  margin: 6px 0;
+}
+
+.panel__texto {
+  max-width: 520px;
+  margin: 0 auto 26px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.resumen__tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--rosa-pastel);
+  border-top: 3px solid var(--dorado);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.resumen__numero {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  color: var(--rosa-profundo);
+}
+
+.resumen__etiqueta {
+  font-size: 0.9rem;
+}
+
+/* ===== Secciones ===== */
+.seccion {
+  margin-top: 40px;
+}
+
+.seccion__titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rosa-empolvado);
+}
+
+.seccion__titulo h2 {
+  font-size: 1.6rem;
+  color: var(--rosa-profundo);
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* ===== Tarjetas ===== */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--rosa-pastel);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarjeta h3 {
+  font-size: 1.2rem;
+  color: var(--rosa-profundo);
+}
+
+.tarjeta__texto {
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.tarjeta__dato {
+  font-size: 0.8rem;
+  color: #8a7a82;
+}
+
+.tarjeta__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.vacio {
+  background: var(--blanco);
+  border: 1px dashed var(--rosa-empolvado);
+  border-radius: var(--radio);
+  padding: 26px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+/* ===== Tareas ===== */
+.lista-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarea {
+  background: var(--blanco);
+  border: 1px solid var(--rosa-pastel);
+  border-left: 4px solid var(--dorado);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 20px;
+}
+
+.tarea h3 {
+  font-size: 1.1rem;
+  color: var(--rosa-profundo);
+}
+
+.tarea__proyecto {
+  font-size: 0.85rem;
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.tarea__controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.insignia {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.estado-pendiente { background: var(--rosa-pastel); color: var(--rosa-profundo); }
+.estado-en-progreso { background: #F6EBCB; color: #8a6d1f; }
+.estado-completada { background: #E3F1E6; color: #3d7a4e; }
+
+.prioridad-baja { background: #EEF1F5; color: #5b6b7d; }
+.prioridad-media { background: #F6EBCB; color: #8a6d1f; }
+.prioridad-alta { background: var(--rosa-profundo); color: var(--blanco); }
+
+/* ===== Filtros ===== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  background: var(--blanco);
+  border: 1px solid var(--rosa-pastel);
+  border-radius: var(--radio);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.filtros label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rosa-profundo);
+  gap: 4px;
+}
+
+/* ===== Campos y botones ===== */
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--texto);
+  background: var(--blanco);
+  border: 1px solid var(--rosa-empolvado);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--dorado);
+  outline-offset: 1px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--rosa-profundo);
+  color: var(--blanco);
+  border: 1px solid var(--rosa-profundo);
+  border-radius: 8px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background: #b25c7e;
+}
+
+.btn--secundario {
+  background: var(--blanco);
+  color: var(--rosa-profundo);
+  border-color: var(--rosa-empolvado);
+}
+
+.btn--secundario:hover {
+  background: var(--rosa-pastel);
+}
+
+.btn--pequeno {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+}
+
+.btn--peligro {
+  background: var(--blanco);
+  color: #a3414f;
+  border-color: #dba3ab;
+}
+
+.btn--peligro:hover {
+  background: #f9e3e6;
+}
+
+/* ===== Ventanas emergentes ===== */
+dialog {
+  border: 2px solid var(--dorado);
+  border-radius: var(--radio);
+  padding: 0;
+  width: min(460px, 92vw);
+  margin: auto;
+  background: var(--blanco);
+  color: var(--texto);
+}
+
+dialog::backdrop {
+  background: rgba(81, 67, 74, 0.45);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+}
+
+.formulario h3 {
+  color: var(--rosa-profundo);
+  font-size: 1.4rem;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.formulario__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.formulario__botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ===== Aviso flotante ===== */
+.aviso {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--rosa-profundo);
+  color: var(--blanco);
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--dorado);
+  box-shadow: var(--sombra);
+  transition: transform 0.3s;
+  z-index: 50;
+  max-width: 90vw;
+}
+
+.aviso.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.aviso.error {
+  background: #a3414f;
+}
+
+/* ===== Pie de página ===== */
+.pie {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  color: var(--rosa-profundo);
+  border-top: 1px solid var(--rosa-empolvado);
+}
+
+/* ===== Adaptable a celulares ===== */
+@media (max-width: 640px) {
+  .encabezado__contenido {
+    justify-content: center;
+  }
+
+  .tarea {
+    grid-template-columns: 1fr;
+  }
+
+  .panel h1 {
+    font-size: 1.7rem;
+  }
+
+  .formulario__fila {
+    grid-template-columns: 1fr;
+  }
+}

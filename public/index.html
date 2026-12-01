@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAVÉA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+  <header class="encabezado">
+    <div class="encabezado__contenido">
+      <a href="#panel" class="logo">SAV<span>É</span>A</a>
+
+      <nav class="menu">
+        <a href="#panel">Panel</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#tareas">Tareas</a>
+      </nav>
+
+      <div class="selector-usuario">
+        <label for="selectUsuario">Usuario</label>
+        <select id="selectUsuario"></select>
+        <button type="button" class="btn btn--pequeno" id="btnNuevoUsuario">+ Usuario</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    
+    <section id="panel" class="panel">
+      <p class="panel__detalle">✦ Gestor de tareas y proyectos</p>
+      <h1 id="saludo">Bienvenida a SAVÉA</h1>
+      <p class="panel__texto">Organiza tus proyectos y tareas de forma sencilla, visual y ordenada.</p>
+
+      <div class="resumen">
+        <article class="resumen__tarjeta">
+          <span class="resumen__numero" id="totalProyectos">0</span>
+          <span class="resumen__etiqueta">Proyectos</span>
+        </article>
+        <article class="resumen__tarjeta">
+          <span class="resumen__numero" id="totalTareas">0</span>
+          <span class="resumen__etiqueta">Total de tareas</span>
+        </article>
+        <article class="resumen__tarjeta">
+          <span class="resumen__numero" id="totalPendientes">0</span>
+          <span class="resumen__etiqueta">Pendientes</span>
+        </article>
+        <article class="resumen__tarjeta">
+          <span class="resumen__numero" id="totalProgreso">0</span>
+          <span class="resumen__etiqueta">En progreso</span>
+        </article>
+        <article class="resumen__tarjeta">
+          <span class="resumen__numero" id="totalCompletadas">0</span>
+          <span class="resumen__etiqueta">Completadas</span>
+        </article>
+      </div>
+    </section>
+
+   
+    <section id="proyectos" class="seccion">
+      <div class="seccion__titulo">
+        <h2>Proyectos</h2>
+        <button type="button" class="btn" id="btnNuevoProyecto">+ Nuevo proyecto</button>
+      </div>
+      <div id="listaProyectos" class="grilla"></div>
+    </section>
+
+  
+    <section id="tareas" class="seccion">
+      <div class="seccion__titulo">
+        <h2>Tareas</h2>
+        <button type="button" class="btn" id="btnNuevaTarea">+ Nueva tarea</button>
+      </div>
+
+    
+      <div class="filtros">
+        <label>Proyecto
+          <select id="filtroProyecto"></select>
+        </label>
+        <label>Estado
+          <select id="filtroEstado">
+            <option value="">Todos</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en progreso">En progreso</option>
+            <option value="completada">Completada</option>
+          </select>
+        </label>
+        <label>Prioridad
+          <select id="filtroPrioridad">
+            <option value="">Todas</option>
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn--secundario btn--pequeno" id="btnLimpiarFiltros">Limpiar filtros</button>
+      </div>
+
+      <div id="listaTareas" class="lista-tareas"></div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>✦ SAVÉA ✦ Proyecto SENA - Tecnología en Análisis y Desarrollo de Software</p>
+  </footer>
+
+  <div id="aviso" class="aviso" role="status"></div>
+
+  
+
+  <dialog id="dlgUsuario">
+    <form id="formUsuario" class="formulario">
+      <h3>Registrar usuario</h3>
+      <label>Nombre
+        <input type="text" id="usuarioNombre" required maxlength="100">
+      </label>
+      <label>Correo
+        <input type="email" id="usuarioCorreo" required maxlength="150">
+      </label>
+      <div class="formulario__botones">
+        <button type="button" class="btn btn--secundario" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgProyecto">
+    <form id="formProyecto" class="formulario">
+      <h3 id="tituloFormProyecto">Nuevo proyecto</h3>
+      <input type="hidden" id="proyectoId">
+      <label>Nombre
+        <input type="text" id="proyectoNombre" required maxlength="150">
+      </label>
+      <label>Descripción
+        <textarea id="proyectoDescripcion" rows="3"></textarea>
+      </label>
+      <div class="formulario__botones">
+        <button type="button" class="btn btn--secundario" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlgTarea">
+    <form id="formTarea" class="formulario">
+      <h3 id="tituloFormTarea">Nueva tarea</h3>
+      <input type="hidden" id="tareaId">
+      <label>Nombre
+        <input type="text" id="tareaNombre" required maxlength="150">
+      </label>
+      <label>Descripción
+        <textarea id="tareaDescripcion" rows="3"></textarea>
+      </label>
+      <label>Proyecto
+        <select id="tareaProyecto" required></select>
+      </label>
+      <div class="formulario__fila">
+        <label>Estado
+          <select id="tareaEstado">
+            <option value="pendiente">Pendiente</option>
+            <option value="en progreso">En progreso</option>
+            <option value="completada">Completada</option>
+          </select>
+        </label>
+        <label>Prioridad
+          <select id="tareaPrioridad">
+            <option value="baja">Baja</option>
+            <option value="media" selected>Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+      </div>
+      <label>Fecha de vencimiento
+        <input type="date" id="tareaFecha">
+      </label>
+      <div class="formulario__botones">
+        <button type="button" class="btn btn--secundario" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
